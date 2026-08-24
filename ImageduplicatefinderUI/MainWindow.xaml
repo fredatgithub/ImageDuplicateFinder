@@ -8,11 +8,16 @@
         Title="Recherche d'images en doublon" Height="600" Width="1000"
         Closing="MainWindow_Closing">
   <DockPanel LastChildFill="True" Margin="10">
-    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
-      <TextBox x:Name="txtDirectory" Width="400" Margin="0,0,10,0" IsReadOnly="True"/>
-      <Button x:Name="btnSelectDirectory" Content="Sélectionner un répertoire" Width="150" Click="BtnSelectDirectory_Click"/>
-      <Button x:Name="btnSearch" Content="Rechercher" Width="100" Margin="10,0,0,0" Click="BtnSearch_Click"/>
-    </StackPanel>
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <TextBox x:Name="txtDirectory" Grid.Column="0" HorizontalAlignment="Stretch" Margin="0,0,10,0" IsReadOnly="True"/>
+      <Button x:Name="btnSelectDirectory" Grid.Column="1" Content="Sélectionner un répertoire" Width="150" Click="BtnSelectDirectory_Click"/>
+      <Button x:Name="btnSearch" Grid.Column="2" Content="Rechercher" Width="100" Margin="10,0,0,0" Click="BtnSearch_Click"/>
+    </Grid>
 
     <Grid>
       <Grid.ColumnDefinitions>
