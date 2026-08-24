@@ -23,6 +23,8 @@ namespace ImageduplicatefinderUI
     public MainWindow()
     {
       InitializeComponent();
+      var executableVersion = FileVersionInfo.GetVersionInfo(Process.GetCurrentProcess().MainModule.FileName).FileVersion;
+      Title = $"Recherche d'images en doublon - Version {executableVersion}";
       _imageDuplicateFinder = new ImageDuplicateFinder();
       WindowStartupLocation = WindowStartupLocation.CenterScreen;
       RestoreScreen();
