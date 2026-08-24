@@ -12,7 +12,7 @@ using System.Windows;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("ImageduplicatefinderUI")]
-[assembly: AssemblyCopyright("Copyright ©  MIT Freddy Juhel 2025")]
+[assembly: AssemblyCopyright("Copyright ©  MIT Freddy Juhel 2025-2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
