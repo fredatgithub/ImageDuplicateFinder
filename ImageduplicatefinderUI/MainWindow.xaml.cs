@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
@@ -23,6 +24,7 @@ namespace ImageduplicatefinderUI
     public MainWindow()
     {
       InitializeComponent();
+      Title = $"{Title} - v{Assembly.GetExecutingAssembly().GetName().Version}";
       _imageDuplicateFinder = new ImageDuplicateFinder();
       WindowStartupLocation = WindowStartupLocation.CenterScreen;
       RestoreScreen();
