@@ -13,7 +13,7 @@ using MessageBox = System.Windows.MessageBox;
 
 namespace ImageduplicatefinderUI
 {
-  public partial class MainWindow: Window
+  public partial class MainWindow : Window
   {
     private string _selectedDirectory;
     private ObservableCollection<DuplicateGroup> _duplicateGroups;
@@ -24,7 +24,8 @@ namespace ImageduplicatefinderUI
     public MainWindow()
     {
       InitializeComponent();
-      Title = $"{Title} - v{Assembly.GetExecutingAssembly().GetName().Version}";
+      var executableVersion = FileVersionInfo.GetVersionInfo(Process.GetCurrentProcess().MainModule.FileName).FileVersion;
+      Title = $"Recherche d'images en doublon - Version {executableVersion}";
       _imageDuplicateFinder = new ImageDuplicateFinder();
       WindowStartupLocation = WindowStartupLocation.CenterScreen;
       RestoreScreen();
@@ -39,27 +40,47 @@ namespace ImageduplicatefinderUI
       {
         Width = Properties.Settings.Default.MainWindowWidth;
       }
+      else
+      {
+        Width = 680;
+      }
 
       if (Properties.Settings.Default.MainWindowHeight > 0)
       {
         Height = Properties.Settings.Default.MainWindowHeight;
+      }
+      else
+      {
+        Height = 500;
       }
 
       if (Properties.Settings.Default.MainWindowTop >= 0)
       {
         Top = Properties.Settings.Default.MainWindowTop;
       }
+      else
+      {
+        Top = 100;
+      }
 
       if (Properties.Settings.Default.MainWindowLeft >= 0)
       {
         Left = Properties.Settings.Default.MainWindowLeft;
       }
+      else
+      {
+        Left = 100;
+      }
 
       // Restaurer l'état de la fenêtre (normal ou maximisé)
       if (Properties.Settings.Default.MainWindowState == "Maximized")
+      {
         WindowState = WindowState.Maximized;
+      }
       else
-        WindowState = WindowState.Normal;
+      { 
+        WindowState = WindowState.Normal; 
+      }
 
       Closing += MainWindow_Closing;
     }
@@ -108,8 +129,7 @@ namespace ImageduplicatefinderUI
     {
       string savedScreen = Properties.Settings.Default.LastScreen;
 
-      var screen = Screen.AllScreens
-          .FirstOrDefault(s => s.DeviceName == savedScreen);
+      var screen = Screen.AllScreens.FirstOrDefault(s => s.DeviceName == savedScreen);
 
       if (screen != null)
       {
@@ -123,7 +143,6 @@ namespace ImageduplicatefinderUI
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
       }
     }
-
 
     private void BtnSelectDirectory_Click(object sender, RoutedEventArgs e)
     {
@@ -270,6 +289,7 @@ namespace ImageduplicatefinderUI
         }
       }
     }
+
     private void RefreshCurrentGroup()
     {
       if (lstDuplicateGroups.SelectedItem is DuplicateGroup group)
