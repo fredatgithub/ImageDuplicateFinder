@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
@@ -78,8 +77,8 @@ namespace ImageduplicatefinderUI
         WindowState = WindowState.Maximized;
       }
       else
-      { 
-        WindowState = WindowState.Normal; 
+      {
+        WindowState = WindowState.Normal;
       }
 
       Closing += MainWindow_Closing;
